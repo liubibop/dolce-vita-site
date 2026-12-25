@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>訂購｜Dolce Vita 阿福家</title>
+<meta name="description" content="台南自家廚房一人工作室，自己養的酵母、有機麵粉、台灣在地當季食材，歐式酸種麵包。">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav><a class="brand" href="index.html">Dolce Vita 阿福家</a><a href="index.html">首頁</a><a href="about.html">關於阿福家</a><a href="products.html">麵包品項</a><a href="order.html" class=on>訂購</a><a href="contact.html">聯絡</a></nav>
+
+<div class="wrap">
+<div class="page-head"><div class="tag">How to Order</div>
+<h1>訂購</h1>
+<p class="lead" style="max-width:640px">填表單或私訊粉專都可以。品項隨當週出爐調整，店家確認後才算訂購完成。</p>
+<div class="rule"></div></div>
+
+<div class="steps">
+<div class="step"><div class="no">一</div><h3>填表單或私訊</h3><p>填下方訂購表單，或直接私訊粉專告訴我們想要的品項與數量。</p></div>
+<div class="step"><div class="no">二</div><h3>店家確認</h3><p>我們確認品項、數量與取貨日期後回覆你。付款方式確認中。</p></div>
+<div class="step"><div class="no">三</div><h3>取貨</h3><p>依約定日期取貨。取貨地點與宅配細節確認中，請私訊粉專。</p></div>
+</div>
+
+<h2 style="font-size:1.6rem;letter-spacing:.14em;margin-bottom:28px">訂購表單</h2>
+<form id="order">
+<label>姓名<input name="name" required></label>
+<label>電話<input name="phone" required inputmode="tel"></label>
+<label>品項<select name="item" id="itemSelect" required><option>聖誕麵包 Panettone</option><option>鄉村酸種麵包</option><option>工匠酸種麵包</option><option>堅果果乾鄉村麵包</option><option>莓果核桃鄉村麵包</option><option>水果堅果麵包</option><option>葡萄乾種子麵包</option><option>種子裸麥麵包</option><option>巧克力草莓酸種麵包</option><option>巧克力橘子麵包</option><option>堅果果乾切片麵包</option><option>莓果核桃切片麵包</option><option>橄欖香草佛卡夏</option><option>馬鈴薯佛卡夏</option><option>開心果馬鈴薯佛卡夏</option><option>雙起司佛卡夏</option><option>蒜香堅果佛卡夏</option><option>豆子佛卡夏</option><option>香草佛卡夏</option><option>小法棍</option><option>鄉村法棍</option><option>洋蔥起司夾心法棍</option><option>菠菜起司夾心捲</option><option>玉米起司夾心包</option><option>皮塔口袋餅</option><option>芝麻漢堡包</option><option>焦糖肉桂捲</option><option>莓果麻花</option><option>巧克力大理石麻花</option><option>紅豆奶油包</option><option>黑芝麻核桃包</option><option>巧克力裂紋包</option><option>毛豆起司小捲</option><option>新月捲</option><option>起司脆邊新月捲</option><option>抹茶漩渦麵包</option><option>巧克力漩渦酥</option><option>工匠捲（原味／起司／巧克力豆）</option><option>毛豆起司小吐司</option><option>巧克力大理石小吐司</option><option>黑巧克力小吐司</option><option>珍珠糖比利時鬆餅</option><option>迷你比利時鬆餅</option><option>抹茶司康</option><option>原味奶油司康</option><option>巧克力豆司康</option><option>伯爵茶泡芙</option><option>巧克力大理石可頌</option><option>巧克力蛋糕</option><option>蛋沙拉</option></select></label>
+<label>數量<input name="qty" type="number" min="1" value="1" required></label>
+<label>取貨日期<input name="date" type="date" required></label>
+<label>取貨方式<select name="method"><option>台南自取</option><option>常溫宅配（運費另計）</option></select></label>
+<label>備註<textarea name="note" rows="3"></textarea></label>
+<button type="submit">送出訂購</button>
+<div id="msg" class="muted"></div>
+</form>
+</div>
+<script>
+// 訂單接收端點：Apps Script 部署後把網址填在這裡（見 apps-script.gs 與 README）
+const ORDER_ENDPOINT = "";
+document.getElementById('order').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.target));
+ const msg=document.getElementById('msg');
+ if(!ORDER_ENDPOINT){
+   msg.textContent="初版測試：表單填寫正常。正式送出功能待店家完成接收設定後開啟，現在請私訊粉專訂購。\n你填的內容："+JSON.stringify(data,null,2);
+   return;
+ }
+ msg.textContent="送出中…";
+ try{
+   await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)});
+   msg.textContent="已送出，謝謝！店家確認後會與你聯絡。";
+   e.target.reset();
+ }catch(err){ msg.textContent="送出失敗，請改私訊粉專訂購。"; }
+});
+</script>
+<footer>Dolce Vita 阿福家・台南手作酸種麵包<br>自己養的酵母 / 有機麵粉 / 當季食材</footer>
+</body></html>
