@@ -33,7 +33,7 @@
 </div>
 <script>
 // 訂單接收端點：Apps Script 部署後把網址填在這裡（見 apps-script.gs 與 README）
-const ORDER_ENDPOINT = "";
+const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbxA-b1NJXEsigDD8RVzgL8kOR8pU4D_S4h-xXhttHpaPDndVIJmzpggNEzJg7gKkrp3-w/exec";
 document.getElementById('order').addEventListener('submit',async e=>{
  e.preventDefault();
  const data=Object.fromEntries(new FormData(e.target));
